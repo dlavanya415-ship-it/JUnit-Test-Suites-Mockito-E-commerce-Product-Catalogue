@@ -1,0 +1,30 @@
+services:
+  catalogue-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: product-catalogue-service
+    ports:
+      - "${SERVER_PORT:-8080}:8080"
+    environment:
+      APP_NAME: "${APP_NAME:-Product Catalogue Service}"
+      SERVER_PORT: "8080"
+      CATALOGUE_RECORD_COUNT: "${CATALOGUE_RECORD_COUNT:-20000}"
+      CATALOGUE_DEFAULT_PAGE_SIZE: "${CATALOGUE_DEFAULT_PAGE_SIZE:-20}"
+      CATALOGUE_MAX_PAGE_SIZE: "${CATALOGUE_MAX_PAGE_SIZE:-100}"
+      CATALOGUE_MAX_QUERY_LENGTH: "${CATALOGUE_MAX_QUERY_LENGTH:-100}"
+      CATALOGUE_MAX_PAGE_INDEX: "${CATALOGUE_MAX_PAGE_INDEX:-10000}"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/health"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 5s

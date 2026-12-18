@@ -1,0 +1,12 @@
+app:
+  name: "${APP_NAME:Product Catalogue Service}"
+
+server:
+  port: "${SERVER_PORT:8080}"
+
+catalogue:
+  recordCount: "${CATALOGUE_RECORD_COUNT:20000}"
+  defaultPageSize: "${CATALOGUE_DEFAULT_PAGE_SIZE:20}"
+  maxPageSize: "${CATALOGUE_MAX_PAGE_SIZE:100}"
+  maxQueryLength: "${CATALOGUE_MAX_QUERY_LENGTH:100}"
+  maxPageIndex: "${CATALOGUE_MAX_PAGE_INDEX:10000}"

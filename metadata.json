@@ -1,0 +1,6 @@
+{
+  "name": "Product Catalogue Service & Verification Workbench",
+  "description": "Production-ready Java 21 Maven E-commerce Product Catalogue service with JUnit 5 + Mockito verification, 20,000-record scale benchmarks, strict input security, and an interactive companion workbench.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
